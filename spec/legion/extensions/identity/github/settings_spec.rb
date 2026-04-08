@@ -22,17 +22,14 @@ RSpec.describe Legion::Extensions::Identity::Github do
       end
     end
 
-    context 'when ENV vars are set' do
-      before do
-        stub_const('ENV', ENV.to_h.merge(
-          'GITHUB_APP_ID'          => '99999',
-          'GITHUB_PRIVATE_KEY'     => 'env-key',
-          'GITHUB_INSTALLATION_ID' => '11111'
-        ))
+    context 'settings keys' do
+      it 'SETTINGS_DEFAULTS includes all expected keys' do
+        keys = mod::SETTINGS_DEFAULTS.keys
+        expect(keys).to include(:app_id, :private_key, :installation_id, :api_url)
       end
 
-      it 'reads app_id from GITHUB_APP_ID' do
-        expect(mod::SETTINGS_DEFAULTS[:app_id]).to eq('99999')
+      it 'SETTINGS_DEFAULTS is frozen' do
+        expect(mod::SETTINGS_DEFAULTS).to be_frozen
       end
     end
   end

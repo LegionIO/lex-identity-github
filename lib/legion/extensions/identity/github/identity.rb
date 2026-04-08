@@ -19,7 +19,7 @@ module Legion
           def trust_weight   = 50
           def capabilities   = %i[credentials outbound_auth]
 
-          def resolve(canonical_name: nil)
+          def resolve(canonical_name: nil) # rubocop:disable Lint/UnusedMethodArgument
             cfg = Github.settings
             return nil unless cfg[:app_id] && cfg[:private_key]
 
@@ -120,7 +120,7 @@ module Legion
           end
 
           def warn_log(msg)
-            Legion::Logging.warn(msg) if defined?(Legion::Logging)
+            Legion::Logging.warn(msg) if defined?(Legion::Logging) # rubocop:disable Legion/HelperMigration/DirectLogging, Legion/HelperMigration/LoggingGuard
           end
 
           private_class_method :generate_jwt, :create_installation_token, :resolve_private_key,

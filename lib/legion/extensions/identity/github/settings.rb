@@ -16,7 +16,8 @@ module Legion
 
           base = Legion::Settings.dig(:identity, :github) || {}
           SETTINGS_DEFAULTS.merge(base)
-        rescue StandardError
+        rescue StandardError => e
+          Legion::Logging.debug("Github settings load failed: #{e.message}") if defined?(Legion::Logging) # rubocop:disable Legion/HelperMigration/DirectLogging, Legion/HelperMigration/LoggingGuard
           SETTINGS_DEFAULTS
         end
       end

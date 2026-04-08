@@ -9,7 +9,8 @@ Gem::Specification.new do |spec|
   spec.email         = ['matthewdiverson@gmail.com']
 
   spec.summary       = 'LEX Identity GitHub'
-  spec.description   = 'LegionIO identity provider for GitHub App installation tokens — resolves machine identity via RS256 JWT and GitHub installation token API'
+  spec.description   = 'LegionIO identity provider for GitHub App installation tokens — ' \
+                       'resolves machine identity via RS256 JWT and GitHub installation token API'
   spec.homepage      = 'https://github.com/LegionIO/lex-identity-github'
   spec.license       = 'MIT'
   spec.required_ruby_version = '>= 3.4'

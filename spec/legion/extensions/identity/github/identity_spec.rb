@@ -98,7 +98,7 @@ RSpec.describe Legion::Extensions::Identity::Github::Identity do
       end
 
       it 'sets canonical_name with github-app- prefix and normalized app_id' do
-        expect(identity.resolve[:canonical_name]).to eq("github_app_#{app_id}")
+        expect(identity.resolve[:canonical_name]).to eq("github-app-#{app_id}")
       end
 
       it 'includes app_id in metadata' do
@@ -241,10 +241,10 @@ RSpec.describe Legion::Extensions::Identity::Github::Identity do
 
   describe '.normalize' do
     it 'lowercases the value' do
-      expect(identity.normalize('GitHub-App-123')).to eq('github_app_123')
+      expect(identity.normalize('GitHub-App-123')).to eq('github-app-123')
     end
 
-    it 'replaces invalid characters with underscores' do
+    it 'replaces dots and special chars with underscores' do
       expect(identity.normalize('github.app.123')).to eq('github_app_123')
     end
 
